@@ -9,11 +9,19 @@ use Illuminate\Http\Request;
 class BarberController extends Controller
 {
     // Menampilkan daftar barber
-    public function index()
+    public function index(Request $request)
     {
-        $barbers = Barber::latest()->paginate(10);
+        $search = $request->input('search');
 
-        return view('admin.barbers.index', compact('barbers'));
+        $barbers = Barber::when($search, function ($query, $search) {
+                $query->where('name', 'like', "%{$search}%")
+                    ->orWhere('phone', 'like', "%{$search}%");
+            })
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('admin.barbers.index', compact('barbers', 'search'));
     }
 
     // Menampilkan form tambah barber
@@ -58,4 +66,27 @@ class BarberController extends Controller
             ->with('success', 'Data barber berhasil diperbarui!');
     }
 
+    // Menghapus barber
+    public function destroy(Barber $barber)
+    {
+        $barber->delete();
+
+        return redirect()
+            ->route('admin.barbers.index')
+            ->with('success', 'Barber berhasil dihapus!');
+    }
+
+    // Mengubah status aktif/nonaktif barber
+    public function toggleStatus(Barber $barber)
+    {
+        $barber->update([
+            'status' => $barber->status === 'aktif'
+                ? 'tidak_aktif'
+                : 'aktif',
+        ]);
+
+        return redirect()
+            ->route('admin.barbers.index')
+            ->with('success', 'Status barber berhasil diperbarui!');
+    }
 }

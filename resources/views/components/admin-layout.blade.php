@@ -44,9 +44,10 @@
                     Data Barber
                 </a>
                 
-                <div class="text-gray-400 text-sm px-4 py-3">
-                    Layanan
-                </div>
+                <a href="{{ route('admin.services.index') }}"
+                class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-300 hover:bg-[#303033] hover:text-white transition">
+                    Data Layanan
+                </a>
 
                 <div class="text-gray-400 text-sm px-4 py-3">
                     Booking

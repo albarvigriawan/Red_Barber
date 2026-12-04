@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\BarberController;
+use App\Http\Controllers\Admin\ServiceController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -40,6 +41,34 @@ Route::middleware(['auth', 'role:admin'])
         // Menyimpan barber baru
         Route::post('/barbers', [BarberController::class, 'store'])
             ->name('barbers.store');
+
+        // Menampilkan form edit barber
+        Route::get('/barbers/{barber}/edit', [BarberController::class, 'edit'])
+            ->name('barbers.edit');
+
+        // Memperbarui data barber
+        Route::put('/barbers/{barber}', [BarberController::class, 'update'])
+            ->name('barbers.update');
+
+        // Menghapus data barber
+        Route::patch('/barbers/{barber}/toggle-status', [BarberController::class, 'toggleStatus'])
+            ->name('barbers.toggleStatus');
+
+        // Mengubah status aktif/nonaktif barber
+        Route::patch('/barbers/{barber}/toggle-status', [BarberController::class, 'toggleStatus'])
+            ->name('barbers.toggleStatus');
+
+        // Menampilkan daftar layanan
+        Route::get('/services', [ServiceController::class, 'index'])
+            ->name('services.index');
+
+        // Menampilkan form tambah layanan
+        Route::get('/services/create', [ServiceController::class, 'create'])
+            ->name('services.create');
+
+        // Menyimpan layanan baru
+        Route::post('/services', [ServiceController::class, 'store'])
+            ->name('services.store');
     });
 
 // Route khusus Pelanggan
